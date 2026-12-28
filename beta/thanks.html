@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your inbox · Tipio beta</title>
+<meta name="description" content="One more step: tap the link in the email we sent to join the Tipio beta list.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head><body class="lp bst-page">
+<header class="lp-top wrap">
+  <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="36" height="36"><span>Tipio</span></a>
+  <nav class="lp-nav" aria-label="Sections">
+    <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a>
+  </nav>
+  <details class="lp-menu">
+    <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <nav aria-label="Sections">
+      <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../support.html">Support</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main" class="bst">
+  <span class="bst-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+  <p class="eyebrow kicker">Beta list · one more step</p>
+  <h1>Check your inbox</h1>
+  <p class="lede" id="sent-line">We sent a confirm link to your email. Tap it to finish joining the beta list.</p>
+  <p class="note">Until you tap the link, you’re not on the list and we won’t email you again.</p>
+
+  <h2 class="label">Didn’t get it?</h2>
+  <div class="bst-card">
+    <div>
+      <strong>Look in Spam and Promotions</strong>
+      <p>Search your mail for “Tipio”. Confirm emails sometimes land there.</p>
+    </div>
+    <div id="resend-row" hidden>
+      <strong>Send it again</strong>
+      <p id="resend-wait">You can ask for a new link after a minute.</p>
+      <button id="resend" class="bst-btn sm" type="button" disabled>Resend in 60 s</button>
+      <p class="status" role="status" id="resend-note"></p>
+    </div>
+    <div>
+      <strong>Typo in your email?</strong>
+      <p>Start over with the right address.</p>
+      <a class="bst-btn sm" href="./#join">Use a different email</a>
+    </div>
+  </div>
+  <p class="fine">Already on the list? Then no new email comes, and you’re all set.</p>
+</main>
+
+<footer class="lp-foot wrap">
+  <div>
+    <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="28" height="28"><span>Tipio</span></a>
+    <p>© 2026 Tipio · Tipio is for personal record-keeping. Not affiliated with or endorsed by the IRS.</p>
+  </div>
+  <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></nav>
+</footer>
+<script>
+// Same URL as KURILO_MAIL_ENDPOINT in beta/index.html ("Resend" posts the same sign-up again).
+var KURILO_MAIL_ENDPOINT = "https://kurilo-auth.fly.dev/v1/mail/tipio/subscribe";
+// The beta form saves the address in this tab's sessionStorage (no cookies) so we can show it here.
+function storedBeta() { try { return JSON.parse(sessionStorage.getItem('tipio-beta') || 'null'); } catch (e) { return null; } }
+(function () {
+  var b = storedBeta();
+  if (!b || !b.email) return; // opened without the form: keep the generic copy
+  var line = document.getElementById('sent-line');
+  line.textContent = 'We sent a confirm link to ';
+  var s = document.createElement('strong'); s.textContent = b.email; line.appendChild(s);
+  line.appendChild(document.createTextNode('. Tap it to finish joining the beta list.'));
+
+  var real = !b.demo && !!KURILO_MAIL_ENDPOINT;
+  // The server sends at most one confirm email per 10 minutes, so don't offer a resend sooner.
+  var WAIT = real ? 600 : 60;
+  var row = document.getElementById('resend-row'), btn = document.getElementById('resend'), note = document.getElementById('resend-note');
+  document.getElementById('resend-wait').textContent = real ? 'You can ask for a new link after 10 minutes.' : 'You can ask for a new link after a minute.';
+  row.hidden = false;
+  var left = WAIT, timer;
+  function fmt(n) { return n >= 60 ? Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2) : n + ' s'; }
+  function tick() {
+    if (left > 0) { btn.disabled = true; btn.textContent = 'Resend in ' + fmt(left); left--; }
+    else { btn.disabled = false; btn.textContent = 'Resend the email'; clearInterval(timer); }
+  }
+  function start() { clearInterval(timer); left = WAIT; tick(); timer = setInterval(tick, 1000); }
+  start();
+  btn.addEventListener('click', function () {
+    if (btn.disabled) return;
+    if (!real) { note.textContent = 'Sent again to ' + b.email + '.'; start(); return; } // demo mode: nothing is sent
+    btn.disabled = true;
+    note.textContent = 'Sending…';
+    var body = new URLSearchParams();
+    body.append('email', b.email);
+    if (b.role) body.append('role', b.role);
+    if (b.launch) body.append('launch', 'yes');
+    function retry(msg) { note.textContent = msg; btn.disabled = false; }
+    fetch(KURILO_MAIL_ENDPOINT, { method: 'POST', body: body, credentials: 'omit' })
+      .then(function (r) {
+        if (r.ok) { note.textContent = 'Sent again to ' + b.email + '.'; start(); }
+        else if (r.status === 429) { note.textContent = 'Too many tries. Wait a few minutes, then try again.'; start(); }
+        else retry('Couldn’t send it. Try again, or email hello@gettipio.com.');
+      })
+      .catch(function () { retry('Couldn’t reach our list. Try again, or email hello@gettipio.com.'); });
+  });
+})();
+// Close the phone menu after picking a section.
+document.querySelectorAll('.lp-menu nav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+</script>
+</body></html>

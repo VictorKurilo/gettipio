@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re on the list · Tipio beta</title>
+<meta name="description" content="Your email is confirmed. We’ll email you when Tipio beta testing opens.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head><body class="lp bst-page">
+<header class="lp-top wrap">
+  <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="36" height="36"><span>Tipio</span></a>
+  <nav class="lp-nav" aria-label="Sections">
+    <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a>
+  </nav>
+  <details class="lp-menu">
+    <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <nav aria-label="Sections">
+      <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../support.html">Support</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main" class="bst">
+  <span class="bst-ico ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
+  <p class="eyebrow kicker ok">Beta list · email confirmed</p>
+  <h1>You’re on the list</h1>
+  <p class="lede">Thanks for confirming. We’ll email you when testing opens.</p>
+
+  <h2 class="label">What happens next</h2>
+  <ol class="bst-card bst-steps">
+    <li><span class="n">01</span><div><strong>Testing starts soon</strong><p>We’re getting the first test version ready. Nothing to do until then.</p></div></li>
+    <li><span class="n">02</span><div><strong>You get a TestFlight link</strong><p>We email it to you. TestFlight is Apple’s free app for trying apps before they reach the App Store.</p></div></li>
+    <li><span class="n">03</span><div><strong>You need an iPhone</strong><p>Tipio is iPhone only. Open the email on your iPhone and tap the link.</p></div></li>
+  </ol>
+
+  <div class="bst-share" role="region" aria-labelledby="share-title">
+    <p class="eyebrow">Optional</p>
+    <h2 id="share-title">Tell a coworker</h2>
+    <p>Know someone who goes home with tips? Send them the beta page.</p>
+    <div class="row2">
+      <span class="url" id="share-url">gettipio.com/beta</span>
+      <button id="copy" type="button">Copy link</button>
+    </div>
+    <p class="status" role="status" id="copy-note"></p>
+  </div>
+
+  <div class="bst-btns"><a class="bst-btn" href="../">Back to gettipio.com</a></div>
+  <p class="fine">Every email from us has an unsubscribe link.</p>
+</main>
+
+<footer class="lp-foot wrap">
+  <div>
+    <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="28" height="28"><span>Tipio</span></a>
+    <p>© 2026 Tipio · Tipio is for personal record-keeping. Not affiliated with or endorsed by the IRS.</p>
+  </div>
+  <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></nav>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('copy'), note = document.getElementById('copy-note'), reset;
+  var url = 'https://gettipio.com/beta';
+  function done() {
+    btn.textContent = 'Copied'; note.textContent = 'Link copied. Paste it in a text or group chat.';
+    clearTimeout(reset); reset = setTimeout(function () { btn.textContent = 'Copy link'; note.textContent = ''; }, 2500);
+  }
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('share-url'));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    note.textContent = 'Press and hold the link to copy it.';
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  });
+})();
+// Close the phone menu after picking a section.
+document.querySelectorAll('.lp-menu nav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+</script>
+</body></html>

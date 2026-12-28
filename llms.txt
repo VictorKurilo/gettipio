@@ -1,0 +1,28 @@
+# Tipio
+
+> Tipio is a tip and hours tracker app for iPhone, made for tipped workers in the United States: servers, bartenders, baristas, hosts, bussers, barbers, valets and delivery workers. It turns card tips, cash tips, tip-out and base pay into your real hourly pay, checks what your pay stub should show, and keeps your No Tax on Tips totals. Your shifts stay on your iPhone.
+
+Status: Tipio is not on the App Store yet ("Coming soon"). It will be an iPhone-only app on the US App Store. There is no Android or web version.
+
+Price: free to start, with one small Google ad at the end of the shifts list. Tipio Pro is $12.99 a year (the first 7 days free), $1.99 a month, or $29.99 once. Pro has no ads.
+
+Free features: unlimited shifts for 2 jobs, real hourly pay (tips kept plus base pay and auto-gratuity, divided by hours), a shift timer on the Lock Screen and in the Dynamic Island, a month calendar, a month-end forecast from your last 90 days, a pay stub check, each job's monthly tip report (due to your employer by the 10th), your No Tax on Tips total toward the $25,000 deduction cap, state rules for the tip deduction, widgets, reminders only on days you haven't logged, CSV import and export, and a daily backup copy to a folder you pick.
+
+Pro features: no ads, insights (best days, hourly pay by week, day vs night), forecast extras, a tax-year tip report (PDF and spreadsheet) for whoever does your taxes, iCloud backup to a new iPhone, and unlimited jobs and goals.
+
+Privacy: no account is needed. Sign in with Apple or Google is optional. Shifts are stored on the iPhone, in the user's own iPhone and iCloud backups, in a folder the user picks and, with Pro, in the user's own private iCloud. Shifts never go to a server, even after signing in. The free version's Google ad software collects some device data; see the privacy policy.
+
+What Tipio is not: it doesn't file taxes and isn't tax advice. Totals are estimates from the user's own entries, for personal record-keeping. Tipio is not affiliated with or endorsed by the IRS. Mileage isn't tracked.
+
+Maker: one independent developer, based in Spain. Contact: hello@gettipio.com, or the support page.
+
+## Pages
+
+- [Home](https://gettipio.com/): what Tipio does, features, the shift timer, the No Tax on Tips helper, pricing and FAQ
+- [Support](https://gettipio.com/support.html): help and FAQ: real hourly pay, the tip deduction, the monthly tip report, backups, moving to a new iPhone, cancelling Pro, deleting data
+- [Privacy policy](https://gettipio.com/privacy.html): what the app and this website collect, who collects it, and your rights as a US user
+
+## Optional
+
+- [Sample CSV](https://gettipio.com/sample-tips.csv): a sample tip history to try CSV import (columns: Date, Start, End, Card Tips, Cash Tips, Tip Out, Sales, Hourly Wage, Notes)
+- [Terms of Use](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/): Apple's standard licensed application end user license agreement

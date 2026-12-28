@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re already on the list · Tipio beta</title>
+<meta name="description" content="This email is already on the Tipio beta list.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head><body class="lp bst-page">
+<header class="lp-top wrap">
+  <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="36" height="36"><span>Tipio</span></a>
+  <nav class="lp-nav" aria-label="Sections">
+    <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a>
+  </nav>
+  <details class="lp-menu">
+    <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <nav aria-label="Sections">
+      <a href="../#features">Features</a><a href="../#how">How it works</a><a href="../#timer">Shift timer</a><a href="../#taxes">Tax season</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a><a href="../support.html">Support</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main" class="bst">
+  <span class="bst-ico ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M4 12h7M4 18h6"/><path d="m14 16 3 3 5-6"/></svg></span>
+  <p class="eyebrow kicker ok">Beta list</p>
+  <h1>You’re already on the list</h1>
+  <p class="lede" id="already-line">This email is already signed up. We’ll email you when testing opens, so there’s nothing else to do.</p>
+
+  <div class="bst-btns">
+    <a class="bst-btn primary" href="../">Back to gettipio.com</a>
+    <a class="bst-btn" href="./#join">Use a different email</a>
+  </div>
+
+  <h2 class="label">Can’t find our emails?</h2>
+  <div class="bst-card pad">
+    <p>Search your mail for “Tipio”, including Spam and Promotions. Still nothing? Write to <a class="b" href="mailto:hello@gettipio.com">hello@gettipio.com</a>.</p>
+  </div>
+</main>
+
+<footer class="lp-foot wrap">
+  <div>
+    <a class="lp-brand" href="../"><img src="../icon.png" alt="" width="28" height="28"><span>Tipio</span></a>
+    <p>© 2026 Tipio · Tipio is for personal record-keeping. Not affiliated with or endorsed by the IRS.</p>
+  </div>
+  <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></nav>
+</footer>
+<script>
+// The beta form saves the address in this tab's sessionStorage (no cookies) so we can show it here.
+function storedBeta() { try { return JSON.parse(sessionStorage.getItem('tipio-beta') || 'null'); } catch (e) { return null; } }
+(function () {
+  var b = storedBeta();
+  if (!b || !b.email) return;
+  var line = document.getElementById('already-line');
+  line.textContent = '';
+  var s = document.createElement('strong'); s.textContent = b.email; line.appendChild(s);
+  line.appendChild(document.createTextNode(' is already signed up. We’ll email you when testing opens, so there’s nothing else to do.'));
+})();
+// Close the phone menu after picking a section.
+document.querySelectorAll('.lp-menu nav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+</script>
+</body></html>

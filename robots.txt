@@ -1,0 +1,5 @@
+# gettipio.com: every crawler, search and AI search included, may read every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://gettipio.com/sitemap.xml
